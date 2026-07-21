@@ -1,0 +1,939 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Baloo 2', 'Comic Sans MS', 'Segoe UI', system-ui, sans-serif;
+  background: #1a7a3c;
+  touch-action: manipulation;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+/* ============ HOME ============ */
+
+.home {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) 16px 0;
+  background: linear-gradient(#8ecbf5 0%, #b7e0fa 45%, #2f9e50 45.2%, #1a7a3c 100%);
+  transition: background 0.4s;
+}
+
+.home--night {
+  background: linear-gradient(#141a3d 0%, #2a2f57 45%, #1c6b38 45.2%, #124a27 100%);
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.home-title {
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  letter-spacing: 1px;
+}
+
+.home-trophies {
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+}
+
+.install-btn {
+  background: #ffd93d;
+  color: #2b2d42;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #d9b012;
+}
+.install-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d9b012;
+}
+
+.ios-help {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 24px;
+}
+.ios-help p {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  font-size: 1.1rem;
+  max-width: 420px;
+}
+
+.world-toggle {
+  display: flex;
+  gap: 12px;
+}
+
+.world-btn {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 800;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  min-height: 56px;
+}
+
+.world-btn--on {
+  background: #fff;
+  color: #2b2d42;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.game-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  max-width: 1000px;
+  justify-content: center;
+}
+
+.game-card {
+  width: clamp(140px, 18vw, 190px);
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+  font-weight: 800;
+  color: #2b2d42;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  min-height: 110px;
+  transition: transform 0.1s;
+}
+.game-card:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.game-emoji {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}
+
+.home-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.jersey-row {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 24px;
+}
+
+.jersey-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.5);
+}
+.jersey-dot--on {
+  border-color: #fff;
+  transform: scale(1.18);
+}
+
+.home-mascot {
+  width: clamp(90px, 14vw, 130px);
+}
+
+/* ============ STADION ============ */
+
+.stadium {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stadium-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stadium-content {
+  position: absolute;
+  inset: 0;
+}
+
+.big-screen {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(64vw, 520px);
+  background: #10132b;
+  border: 6px solid #3a3f6b;
+  border-radius: 18px;
+  padding: 10px;
+  z-index: 5;
+}
+
+.back-btn {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 12px;
+  font-size: 1.6rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  width: 60px;
+  height: 60px;
+  z-index: 30;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.big-btn {
+  font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+  font-weight: 800;
+  background: #ffd93d;
+  color: #2b2d42;
+  border-radius: 999px;
+  padding: 16px 30px;
+  min-height: 64px;
+  box-shadow: 0 5px 0 #d9b012;
+  z-index: 20;
+}
+.big-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #d9b012;
+}
+
+/* ============ PAPAN SKOR ============ */
+
+.scoreboard {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  right: 12px;
+  background: #10132b;
+  border: 4px solid #3a3f6b;
+  border-radius: 16px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 20;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.scoreboard--flash {
+  animation: flash 0.4s 3;
+}
+
+@keyframes flash {
+  50% {
+    background: #e6b400;
+  }
+}
+
+.scoreboard-main {
+  color: #ffd93d;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(255, 217, 61, 0.8);
+}
+
+.scoreboard-score {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ============ PEMAIN (Rayman-style) ============ */
+
+.player {
+  width: 100%;
+}
+
+.player-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.player--tappable {
+  cursor: pointer;
+}
+.player--tappable:active {
+  transform: scale(0.94);
+}
+
+.p-head,
+.p-hand--l,
+.p-hand--r,
+.p-shoe--l,
+.p-shoe--r,
+.p-body,
+.p-board {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* idle: semua bagian mengambang pelan, fase berbeda */
+.player--idle .p-head {
+  animation: float 2.4s ease-in-out infinite;
+}
+.player--idle .p-hand--l {
+  animation: float 2.4s ease-in-out infinite 0.3s;
+}
+.player--idle .p-hand--r {
+  animation: float 2.4s ease-in-out infinite 0.6s;
+}
+.player--idle .p-board {
+  animation: float 2.4s ease-in-out infinite 0.15s;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* lari */
+.player--run .p-head {
+  animation: headbob 0.4s ease-in-out infinite;
+}
+.player--run .p-shoe--l {
+  animation: step 0.4s ease-in-out infinite;
+}
+.player--run .p-shoe--r {
+  animation: step 0.4s ease-in-out infinite 0.2s;
+}
+.player--run .p-hand--l {
+  animation: swing 0.4s ease-in-out infinite 0.2s;
+}
+.player--run .p-hand--r {
+  animation: swing 0.4s ease-in-out infinite;
+}
+
+@keyframes headbob {
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+@keyframes step {
+  50% {
+    transform: translateY(-14px) translateX(6px);
+  }
+}
+@keyframes swing {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* tendang */
+.player--kick .p-shoe--r {
+  animation: kick 0.5s ease-out;
+}
+.player--kick .p-head {
+  animation: kicklean 0.5s ease-out;
+}
+
+@keyframes kick {
+  40% {
+    transform: translate(26px, -30px) rotate(-40deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kicklean {
+  40% {
+    transform: translateY(4px) rotate(-8deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* selebrasi: lompat, kepala "tertinggal" sesaat */
+.player--cheer {
+  animation: jump 0.7s ease-in-out infinite;
+}
+.player--cheer .p-head {
+  animation: headlag 0.7s ease-in-out infinite;
+}
+.player--cheer .p-hand--l {
+  animation: handsup-l 0.7s ease-in-out infinite;
+}
+.player--cheer .p-hand--r {
+  animation: handsup-r 0.7s ease-in-out infinite;
+}
+
+@keyframes jump {
+  35% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes headlag {
+  20% {
+    transform: translateY(6px);
+  }
+  60% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes handsup-l {
+  35% {
+    transform: translate(-6px, -26px);
+  }
+}
+@keyframes handsup-r {
+  35% {
+    transform: translate(6px, -26px);
+  }
+}
+
+/* kiper terbang: arah miring mengikuti arah lompatan (kelas di .keeper) */
+.player--dive {
+  animation: dive-up 0.6s ease-out forwards;
+}
+.keeper--left .player--dive {
+  animation: dive-left 0.6s ease-out forwards;
+}
+.keeper--right .player--dive {
+  animation: dive-right 0.6s ease-out forwards;
+}
+
+@keyframes dive-left {
+  100% {
+    transform: translateX(-40px) rotate(-55deg);
+  }
+}
+@keyframes dive-right {
+  100% {
+    transform: translateX(40px) rotate(55deg);
+  }
+}
+@keyframes dive-up {
+  60% {
+    transform: translateY(-26px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+/* sedih: kepala menunduk */
+.player--sad .p-head {
+  transform: translateY(7px) rotate(-6deg);
+}
+
+/* ============ BOLA ============ */
+
+.ball {
+  width: clamp(46px, 7vw, 70px);
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: none;
+}
+
+.ball svg {
+  width: 100%;
+  height: auto;
+  animation: roll 4s linear infinite;
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* terbang ke gawang: 3 zona */
+.ball--fly-0 {
+  animation: fly0 0.7s ease-in forwards;
+}
+.ball--fly-1 {
+  animation: fly1 0.7s ease-in forwards;
+}
+.ball--fly-2 {
+  animation: fly2 0.7s ease-in forwards;
+}
+
+/* posisi akhir mengikuti geometri gawang: lebar gawang = min(78vw, 640px),
+   jarak antar pusat zona = 1/3-nya = min(26vw, 213px) */
+@keyframes fly0 {
+  to {
+    bottom: 66%;
+    left: calc(50% - min(26vw, 213px));
+    transform: translateX(-50%) scale(0.55);
+  }
+}
+@keyframes fly1 {
+  to {
+    bottom: 66%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.55);
+  }
+}
+@keyframes fly2 {
+  to {
+    bottom: 66%;
+    left: calc(50% + min(26vw, 213px));
+    transform: translateX(-50%) scale(0.55);
+  }
+}
+
+.ball--caught {
+  animation: caught 0.7s ease-in forwards;
+}
+
+@keyframes caught {
+  60% {
+    bottom: 50%;
+    transform: translateX(-50%) scale(0.6);
+  }
+  100% {
+    bottom: 44%;
+    transform: translateX(-50%) scale(0.6) translateY(10px);
+  }
+}
+
+/* operan mendatar ke 3 teman */
+.ball--pass-0 {
+  animation: pass0 0.65s ease-out forwards;
+}
+.ball--pass-1 {
+  animation: pass1 0.65s ease-out forwards;
+}
+.ball--pass-2 {
+  animation: pass2 0.65s ease-out forwards;
+}
+
+@keyframes pass0 {
+  to {
+    left: 17%;
+    bottom: 50%;
+    transform: translateX(-50%) scale(0.75);
+  }
+}
+@keyframes pass1 {
+  to {
+    left: 50%;
+    bottom: 50%;
+    transform: translateX(-50%) scale(0.75);
+  }
+}
+@keyframes pass2 {
+  to {
+    left: 83%;
+    bottom: 50%;
+    transform: translateX(-50%) scale(0.75);
+  }
+}
+
+/* ============ PENALTI ============ */
+
+.goal-area {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(78vw, 640px);
+}
+
+.goal-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  border: 10px solid #fff;
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  padding: 12px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 14px);
+}
+
+.goal-zone {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  min-height: clamp(90px, 20vh, 150px);
+  transition: background 0.2s;
+  position: relative;
+  z-index: 2;
+}
+.goal-zone:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.goal-zone--hit {
+  background: rgba(255, 217, 61, 0.55);
+}
+
+.goal-zone--hint {
+  animation: hint 0.9s ease-in-out infinite;
+}
+
+@keyframes hint {
+  50% {
+    background: rgba(255, 217, 61, 0.6);
+    transform: scale(1.06);
+  }
+}
+
+.keeper {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(70px, 11vw, 100px);
+  pointer-events: none;
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+
+.penalty-floor,
+.oper-floor,
+.komentator-floor,
+.kata-floor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.penalty-floor button,
+.oper-floor button,
+.komentator-floor button,
+.kata-floor button,
+.komentator-floor .mic-btn {
+  pointer-events: auto;
+}
+
+.striker {
+  position: absolute;
+  bottom: 2%;
+  left: 38%;
+  width: clamp(90px, 14vw, 130px);
+}
+
+.striker--left {
+  left: 12%;
+}
+
+.gol-banner {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  font-size: clamp(3.4rem, 13vw, 6.5rem);
+  font-weight: 900;
+  color: #ffd93d;
+  -webkit-text-stroke: 3px #2b2d42;
+  text-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+  animation: golpop 0.5s ease-out;
+  z-index: 25;
+  pointer-events: none;
+}
+
+@keyframes golpop {
+  0% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(0);
+  }
+  70% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1.25);
+  }
+}
+
+/* ============ OPER ============ */
+
+.teammates {
+  position: absolute;
+  top: 22%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+}
+
+.teammate {
+  width: clamp(100px, 15vw, 150px);
+}
+
+.teammate--hint {
+  animation: hintscale 0.9s ease-in-out infinite;
+}
+
+@keyframes hintscale {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.stealer {
+  position: absolute;
+  bottom: 8%;
+  right: 8%;
+  width: clamp(80px, 12vw, 110px);
+  animation: stealrun 1.2s ease-in-out;
+}
+
+@keyframes stealrun {
+  0% {
+    transform: translateX(60vw);
+  }
+}
+
+/* ============ LINE-UP ============ */
+
+.lineup-row {
+  position: absolute;
+  bottom: 8%;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.lineup-slot {
+  flex: 1;
+  max-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: walkin 0.5s ease-out;
+}
+
+@keyframes walkin {
+  from {
+    transform: translateX(40vw);
+    opacity: 0;
+  }
+}
+
+.lineup-slot--active {
+  transform: scale(1.12);
+}
+
+.lineup-glyph {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  color: #ffd93d;
+  text-shadow: 0 0 18px rgba(255, 217, 61, 0.9);
+  min-height: 1.2em;
+}
+
+.lineup-nav {
+  position: absolute;
+  bottom: 40%;
+  right: 6%;
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+}
+
+/* ============ KATA ============ */
+
+.kata-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.kata-emoji {
+  font-size: clamp(3.4rem, 11vw, 6rem);
+  line-height: 1.1;
+}
+
+.kata-letters {
+  display: flex;
+  gap: 8px;
+}
+
+.kata-letter {
+  font-size: clamp(1.8rem, 5.5vw, 3rem);
+  font-weight: 900;
+  color: #8890c9;
+  transition: all 0.15s;
+}
+
+.kata-letter--lit {
+  color: #ffd93d;
+  transform: scale(1.35);
+  text-shadow: 0 0 16px rgba(255, 217, 61, 0.9);
+}
+
+.kata-next {
+  position: absolute;
+  bottom: 10%;
+  right: 8%;
+}
+
+/* ============ KOMENTATOR (STT) ============ */
+
+.mic-btn {
+  position: absolute;
+  bottom: 10%;
+  right: 8%;
+  width: clamp(96px, 16vw, 140px);
+  height: clamp(96px, 16vw, 140px);
+  border-radius: 50%;
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  background: #ffd93d;
+  box-shadow: 0 6px 0 #d9b012;
+  z-index: 20;
+}
+.mic-btn:active {
+  transform: translateY(4px);
+}
+
+.mic-btn--listening {
+  animation: pulse 0.8s ease-in-out infinite;
+  background: #ff8fab;
+  box-shadow: 0 6px 0 #d9536f;
+}
+
+.mic-btn--thinking {
+  background: #b8c0ff;
+  box-shadow: 0 6px 0 #7a86d9;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.mic-hint {
+  position: absolute;
+  bottom: calc(10% + clamp(100px, 17vw, 150px));
+  right: 6%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 10px 18px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #2b2d42;
+  z-index: 20;
+}
+
+.scoreboard-letter {
+  animation: glowpulse 1.4s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes glowpulse {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* ============ KONFETI & PIALA ============ */
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}
+
+.trophy-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(#8ecbf5, #2f9e50);
+}
+
+.trophy-screen--night {
+  background: linear-gradient(#141a3d, #1c6b38);
+}
+
+.trophy-cup {
+  font-size: clamp(4.5rem, 15vw, 8rem);
+  animation: trophyjump 1s ease-in-out infinite;
+}
+
+@keyframes trophyjump {
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.trophy-players {
+  display: flex;
+  gap: 12px;
+  width: min(60vw, 420px);
+}
